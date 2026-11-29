@@ -77,7 +77,10 @@ jobs:
           # em dia); o nullglob fica para placas sem folha de esquema.
           shopt -s nullglob
           ARQUIVOS=(build/*.zip build/fab/Montagem/*.csv build/fab/Esquema/*.pdf build/estavel/*)
+          # --target: sem ele a tag cai na ponta da branch padrao, nao no commit
+          # que gerou o pacote (a revA-20261120-b001f37 do capboard ficou no master).
           gh release create "$VERSAO" \
+            --target "$GITHUB_SHA" \
             "${ARQUIVOS[@]}" \
             --title "Pacote de fabricação $VERSAO" \
             --notes "Gerado automaticamente de \`ALLPRINT-CAPBOARD-677512.PcbDoc\` e das $(ls *.SchDoc | wc -l) folhas de esquema no commit \`${GITHUB_SHA::7}\`.
