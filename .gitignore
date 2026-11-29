@@ -7,7 +7,6 @@ History/
 __Previews/
 
 # Arquivos de backup
-*.Zip
 *.bak
 *.Bak
 
@@ -41,3 +40,7 @@ Desktop.ini
 # Arquivos temporários de editores
 *.swp
 *~
+
+# Pacote de fabricacao gerado por tools/fab/build.py
+build/
+__pycache__/
