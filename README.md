@@ -45,7 +45,7 @@ Vista de baixo — sem componentes: só trilhas, planos e os pinos dos conectore
 ## Esquema elétrico
 
 <!-- fab:esquema -->
-**[⬇ Esquema completo em PDF](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-esquema-latest.pdf)** — 11 folhas A3 (desenhado do .SchDoc).
+**[⬇ Esquema completo em PDF](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-esquema-latest.pdf)** — 11 folhas A3 (OutJob do Altium).
 
 <details open><summary><b>1. GENERAL</b> — <code>ALLPRINT-CAPBOARD-677512-GENERAL.SchDoc</code></summary>
 
@@ -306,9 +306,9 @@ mudam de endereco a cada versao, mesmo com os arquivos versionados por dentro.
 | [⬇ BOM de engenharia](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-bom-latest.csv) | Todos os componentes, com coluna LCSC |
 | [⬇ BOM da JLCPCB](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-jlcpcb-bom-latest.csv) | Formato de montagem: Comment, Designator, Footprint, LCSC Part # |
 | [⬇ Pick and place da JLCPCB](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-jlcpcb-cpl-latest.csv) | Designator, Mid X, Mid Y, Layer, Rotation |
-| [⬇ Esquema eletrico](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-esquema-latest.pdf) | PDF do esquema |
+| [⬇ Esquema eletrico](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-esquema-latest.pdf) | PDF do esquema (OutJob do Altium) |
 
-Versao publicada: **`revA-20261120-b001f37`**. Dentro do pacote os arquivos levam
+Versao publicada: **`revA-20261129-fa0dac5`**. Dentro do pacote os arquivos levam
 essa mesma versao no nome. A previa camada a camada esta em
 [`docs/PREVIA-GERBERS.md`](docs/PREVIA-GERBERS.md), e o pino a pino de
 conectores e CIs em [`docs/PINOUT.md`](docs/PINOUT.md).
