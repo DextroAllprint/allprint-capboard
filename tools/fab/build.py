@@ -5,13 +5,15 @@ Fontes:
     .PcbDoc   -> geometria: Gerber, furacao, posicionamento, render 3D
                  (lido pelo importador Altium do KiCad 9, headless, sem Altium)
     .SchDoc   -> BOM: designador, comentario e o codigo LCSC de cada componente
-                 (lido direto do binario por tools/fab/esquema.py)
+                 (lido direto do binario por tools/fab/esquema.py), e o
+                 desenho de cada folha em SVG/PNG/PDF (tools/fab/esquema_svg.py)
     pinout.py -> PINOUT.md: pino a pino dos conectores e dos CIs principais,
                  tirado das nets do PCB
     pecas.json -> fabricante, encapsulamento e o que vai para a montagem
     parametros.json -> processo de fabricacao
 
-Sai em <out>: fab/ com o pacote, img/ com os renders, <pacote>.zip e meta.json.
+Sai em <out>: fab/ com o pacote, img/ com os renders, esquema/ com as folhas,
+<pacote>.zip e meta.json.
 """
 
 import argparse
@@ -32,6 +34,7 @@ import pcbnew
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import esquema  # noqa: E402
+import esquema_svg  # noqa: E402
 import pinout  # noqa: E402
 
 # Camadas nao-cobre, fixas. O cobre entra depois, conforme a placa.
@@ -575,30 +578,32 @@ def commit_do_arquivo(caminho):
         return None
 
 
-def copiar_esquema(params, destino):
-    """Poe o PDF do esquema no pacote e avisa se ele estiver defasado.
+def montar_esquema(params, folhas, destino, dir_folhas):
+    """Poe o PDF do esquema no pacote; devolve (origem, folhas desenhadas).
 
-    O PDF nao e regenerado aqui: o importador de .SchDoc do KiCad so existe na
-    GUI, entao ele continua saindo do OutJob do Altium, a mao.
+    As folhas sao sempre desenhadas do .SchDoc (tools/fab/esquema_svg.py), em
+    SVG e PNG -- e isso que o README mostra. O PDF do pacote e o do OutJob do
+    Altium quando ele existe e nao esta defasado das folhas; senao, o PDF
+    desenhado aqui, que sai sempre do commit.
     """
-    origem = params["esquema_pdf"]
-    if not os.path.exists(origem):
-        avisar(f"PDF do esquema nao encontrado em {origem}; pacote sai sem o esquema")
-        return False
+    desenhadas = esquema_svg.gerar(folhas, dir_folhas, destino)
+
+    origem = params.get("esquema_pdf")
+    if not origem or not os.path.exists(origem):
+        return "desenhado do .SchDoc", desenhadas
 
     t_pdf = commit_do_arquivo(origem)
-    folhas = sorted(glob.glob(params.get("esquema_glob", "*.SchDoc")))
     mudadas = [f for f in folhas
                if (commit_do_arquivo(f) or 0) > (t_pdf or 0)] if t_pdf else []
     if mudadas:
         avisar(f"{len(mudadas)} folha(s) de esquema mudaram depois de {origem} "
                f"({', '.join(os.path.basename(f) for f in mudadas[:3])}"
-               f"{' ...' if len(mudadas) > 3 else ''}): reexporte o PDF do esquema "
-               "pelo OutJob do Altium e commite junto")
+               f"{' ...' if len(mudadas) > 3 else ''}): o pacote leva o esquema "
+               "desenhado do .SchDoc; reexporte o PDF pelo OutJob do Altium ou apague-o")
+        return "desenhado do .SchDoc", desenhadas
 
-    os.makedirs(os.path.dirname(destino), exist_ok=True)
     shutil.copy2(origem, destino)
-    return True
+    return "OutJob do Altium", desenhadas
 
 
 # ------------------------------------------------------------------ relatos
@@ -842,8 +847,13 @@ def main():
     print("-> gerando o pinout")
     pinout.escrever(board, os.path.join(dir_fab, "PINOUT.md"), params, versao)
 
-    print("-> anexando o esquema")
-    tem_esquema = copiar_esquema(params, os.path.join(dir_esq, nomes["esquema"]))
+    print(f"-> desenhando as {len(folhas)} folhas de esquema")
+    os.makedirs(dir_esq, exist_ok=True)
+    origem_esquema, folhas_desenhadas = montar_esquema(
+        params, folhas, os.path.join(dir_esq, nomes["esquema"]),
+        os.path.join(args.out, "esquema"))
+    tem_esquema = True
+    print(f"   PDF do pacote: {origem_esquema}")
 
     escrever_instrucoes(os.path.join(dir_fab, "INSTRUCOES-FABRICACAO.md"),
                         params, medidas, montagem, versao, nomes)
@@ -875,6 +885,7 @@ def main():
                     "revisao": params["revisao"], "montagem": montagem,
                     "nomes": nomes, "estaveis": sorted(estaveis),
                     "tem_esquema": tem_esquema, "avisos": avisos,
+                    "esquema_origem": origem_esquema, "esquema_folhas": folhas_desenhadas,
                     "casa_montagem": params["montagem"]["casa"],
                     "lado_smt": params["montagem"]["lado_smt"],
                     "legendas": params.get("legendas", {})})

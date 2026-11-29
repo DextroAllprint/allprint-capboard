@@ -12,10 +12,12 @@ INICIO = "<!-- fab:{nome} -->"
 FIM = "<!-- /fab:{nome} -->"
 
 
-def substituir(texto, nome, conteudo):
+def substituir(texto, nome, conteudo, obrigatorio=True):
     inicio, fim = INICIO.format(nome=nome), FIM.format(nome=nome)
     padrao = re.compile(re.escape(inicio) + r".*?" + re.escape(fim), re.DOTALL)
     if not padrao.search(texto):
+        if not obrigatorio:
+            return texto
         raise SystemExit(f"ERRO: marcador '{nome}' nao encontrado no README")
     return padrao.sub(f"{inicio}\n{conteudo}\n{fim}", texto)
 
@@ -34,6 +36,35 @@ def bloco_imagens(meta):
         "",
         "> Renderizadas pelo CI a partir do `.PcbDoc`, a cada alteração do layout.",
     ])
+
+
+def bloco_esquema(meta, base_release):
+    """Uma entrada por folha, a de topo aberta; as imagens ficam em docs/esquema/."""
+    projeto = meta["projeto"]
+    folhas = meta.get("esquema_folhas", [])
+    pdf = f"{base_release}/releases/latest/download/{projeto}-esquema-latest.pdf"
+    linhas = [
+        f"**[⬇ Esquema completo em PDF]({pdf})** — {len(folhas)} folhas A3 "
+        f"({meta.get('esquema_origem', 'desenhado do .SchDoc')}).",
+        "",
+    ]
+    for i, folha in enumerate(folhas):
+        aberto = " open" if i == 0 else ""
+        linhas += [
+            f"<details{aberto}><summary><b>{folha['numero']}. {folha['nome']}</b> — "
+            f"<code>{folha['arquivo']}</code></summary>",
+            "",
+            f"[![Folha {folha['numero']}: {folha['nome']}](docs/esquema/{folha['png']})]"
+            f"(docs/esquema/{folha['svg']})",
+            "",
+            "</details>",
+            "",
+        ]
+    linhas.append(
+        "> Desenhadas pelo CI direto dos `.SchDoc` "
+        "([`tools/fab/esquema_svg.py`](tools/fab/esquema_svg.py)) a cada alteracao "
+        "do esquema; clique na imagem para abrir o SVG, que amplia sem perder.")
+    return "\n".join(linhas)
 
 
 def bloco_dados(meta, base_release):
@@ -64,7 +95,7 @@ def bloco_dados(meta, base_release):
     if meta.get("tem_esquema"):
         linhas.append(
             f"| [⬇ Esquema eletrico]({link(projeto + '-esquema-latest.pdf')}) | "
-            "PDF do esquema |")
+            f"PDF do esquema ({meta.get('esquema_origem', 'OutJob do Altium')}) |")
     linhas += [
         "",
         f"Versao publicada: **`{meta['versao']}`**. Dentro do pacote os arquivos levam",
@@ -126,6 +157,7 @@ def main():
 
     texto = substituir(texto, "imagens", bloco_imagens(meta))
     texto = substituir(texto, "dados", bloco_dados(meta, args.release))
+    texto = substituir(texto, "esquema", bloco_esquema(meta, args.release), obrigatorio=False)
 
     with open(args.readme, "w") as fp:
         fp.write(texto)

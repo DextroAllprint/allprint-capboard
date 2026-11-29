@@ -41,7 +41,8 @@ jobs:
           echo 'ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true' \
             | sudo debconf-set-selections
           sudo apt-get install -y --no-install-recommends \
-            kicad xvfb poppler-utils ttf-mscorefonts-installer
+            kicad xvfb poppler-utils ttf-mscorefonts-installer \
+            librsvg2-bin python3-olefile fonts-liberation
           fc-cache -f
           fc-list | grep -qi arial || { echo 'ERRO: Arial nao instalada'; exit 1; }
           kicad-cli --version
@@ -59,6 +60,7 @@ jobs:
             build/fab/Previa/*
             build/fab/PINOUT.md
             build/img/*.png
+            build/esquema/*
             build/meta.json
           retention-days: 30
 
@@ -71,13 +73,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSAO=$(python3 -c "import json;print(json.load(open('build/meta.json'))['versao'])")
+          # O esquema sai sempre (desenhado do .SchDoc quando nao ha PDF do Altium
+          # em dia); o nullglob fica para placas sem folha de esquema.
+          shopt -s nullglob
+          ARQUIVOS=(build/*.zip build/fab/Montagem/*.csv build/fab/Esquema/*.pdf build/estavel/*)
           gh release create "$VERSAO" \
-            build/*.zip \
-            build/fab/Montagem/*.csv \
-            build/fab/Esquema/*.pdf \
-            build/estavel/* \
+            "${ARQUIVOS[@]}" \
             --title "Pacote de fabricação $VERSAO" \
-            --notes "Gerado automaticamente de \`ALLPRINT-CAPBOARD-677512.PcbDoc\` e das 11 folhas de esquema no commit \`${GITHUB_SHA::7}\`.
+            --notes "Gerado automaticamente de \`ALLPRINT-CAPBOARD-677512.PcbDoc\` e das $(ls *.SchDoc | wc -l) folhas de esquema no commit \`${GITHUB_SHA::7}\`.
 
           $(sed -n '/^## Fabricacao da placa/,/^## Arquivos/p' build/fab/INSTRUCOES-FABRICACAO.md | head -n -1)"
           echo "URL_RELEASE=https://github.com/${GITHUB_REPOSITORY}" >> "$GITHUB_ENV"
@@ -85,7 +88,9 @@ jobs:
       - name: Atualizar o README, as imagens e a previa
         if: github.event_name != 'pull_request'
         run: |
-          mkdir -p docs/img docs/gerbers
+          mkdir -p docs/img docs/gerbers docs/esquema
+          rm -f docs/esquema/*
+          cp build/esquema/*.png build/esquema/*.svg docs/esquema/
           cp build/img/render_top.png build/img/render_bottom.png docs/img/
           cp build/fab/Previa/*.png docs/gerbers/
           cp build/fab/PINOUT.md docs/PINOUT.md
@@ -98,7 +103,7 @@ jobs:
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md docs/img docs/gerbers docs/PREVIA-GERBERS.md docs/PINOUT.md
+          git add -A README.md docs/img docs/gerbers docs/esquema docs/PREVIA-GERBERS.md docs/PINOUT.md
           if git diff --cached --quiet; then
             echo 'Nada mudou no README nem nas imagens.'
             exit 0

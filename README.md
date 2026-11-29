@@ -44,7 +44,79 @@ Vista de baixo — sem componentes: só trilhas, planos e os pinos dos conectore
 
 ## Esquema elétrico
 
-- **[Ver o esquema completo (PDF)](Outputs/Project_Outputs.PDF)** — abre no visualizador do GitHub
+<!-- fab:esquema -->
+**[⬇ Esquema completo em PDF](https://github.com/DextroAllprint/allprint-capboard/releases/latest/download/ALLPRINT-CAPBOARD-677512-esquema-latest.pdf)** — 11 folhas A3 (desenhado do .SchDoc).
+
+<details open><summary><b>1. GENERAL</b> — <code>ALLPRINT-CAPBOARD-677512-GENERAL.SchDoc</code></summary>
+
+[![Folha 1: GENERAL](docs/esquema/01-GENERAL.png)](docs/esquema/01-GENERAL.svg)
+
+</details>
+
+<details><summary><b>2. MCU</b> — <code>ALLPRINT-CAPBOARD-677512-MCU.SchDoc</code></summary>
+
+[![Folha 2: MCU](docs/esquema/02-MCU.png)](docs/esquema/02-MCU.svg)
+
+</details>
+
+<details><summary><b>3. INDEX-INPUTS</b> — <code>ALLPRINT-CAPBOARD-677512-INDEX-INPUTS.SchDoc</code></summary>
+
+[![Folha 3: INDEX-INPUTS](docs/esquema/03-INDEX-INPUTS.png)](docs/esquema/03-INDEX-INPUTS.svg)
+
+</details>
+
+<details><summary><b>4. POWER</b> — <code>ALLPRINT-CAPBOARD-677512-POWER.SchDoc</code></summary>
+
+[![Folha 4: POWER](docs/esquema/04-POWER.png)](docs/esquema/04-POWER.svg)
+
+</details>
+
+<details><summary><b>5. HEAD-BOARD-COMM</b> — <code>ALLPRINT-CAPBOARD-677512-HEAD-BOARD-COMM.SchDoc</code></summary>
+
+[![Folha 5: HEAD-BOARD-COMM](docs/esquema/05-HEAD-BOARD-COMM.png)](docs/esquema/05-HEAD-BOARD-COMM.svg)
+
+</details>
+
+<details><summary><b>6. SIGNAL-OUTPUTS</b> — <code>ALLPRINT-CAPBOARD-677512-SIGNAL-OUTPUTS.SchDoc</code></summary>
+
+[![Folha 6: SIGNAL-OUTPUTS](docs/esquema/06-SIGNAL-OUTPUTS.png)](docs/esquema/06-SIGNAL-OUTPUTS.svg)
+
+</details>
+
+<details><summary><b>7. SIGNAL-INPUTS</b> — <code>ALLPRINT-CAPBOARD-677512-SIGNAL-INPUTS.SchDoc</code></summary>
+
+[![Folha 7: SIGNAL-INPUTS](docs/esquema/07-SIGNAL-INPUTS.png)](docs/esquema/07-SIGNAL-INPUTS.svg)
+
+</details>
+
+<details><summary><b>8. DIGITAL-OUTPUTS</b> — <code>ALLPRINT-CAPBOARD-677512-DIGITAL-OUTPUTS.SchDoc</code></summary>
+
+[![Folha 8: DIGITAL-OUTPUTS](docs/esquema/08-DIGITAL-OUTPUTS.png)](docs/esquema/08-DIGITAL-OUTPUTS.svg)
+
+</details>
+
+<details><summary><b>9. STEP-MOTOR-DRIVER</b> — <code>ALLPRINT-CAPBOARD-677512-STEP-MOTOR-DRIVER.SchDoc</code></summary>
+
+[![Folha 9: STEP-MOTOR-DRIVER](docs/esquema/09-STEP-MOTOR-DRIVER.png)](docs/esquema/09-STEP-MOTOR-DRIVER.svg)
+
+</details>
+
+<details><summary><b>10. ENCODER-INPUT</b> — <code>ALLPRINT-CAPBOARD-677512-ENCODER-INPUT.SchDoc</code></summary>
+
+[![Folha 10: ENCODER-INPUT](docs/esquema/10-ENCODER-INPUT.png)](docs/esquema/10-ENCODER-INPUT.svg)
+
+</details>
+
+<details><summary><b>11. ISO-PGM</b> — <code>ALLPRINT-CAPBOARD-677512-ISO-PGM.SchDoc</code></summary>
+
+[![Folha 11: ISO-PGM](docs/esquema/11-ISO-PGM.png)](docs/esquema/11-ISO-PGM.svg)
+
+</details>
+
+> Desenhadas pelo CI direto dos `.SchDoc` ([`tools/fab/esquema_svg.py`](tools/fab/esquema_svg.py)) a cada alteracao do esquema; clique na imagem para abrir o SVG, que amplia sem perder.
+<!-- /fab:esquema -->
+
+- PDF exportado pelo OutJob do Altium: [`Outputs/Project_Outputs.PDF`](Outputs/Project_Outputs.PDF) — pode estar defasado das folhas; o pacote só leva ele quando está em dia
 - Modelo 3D: [`Outputs/ExportSTEP/ALLPRINT-CAPBOARD-677512.step`](Outputs/ExportSTEP/ALLPRINT-CAPBOARD-677512.step)
 - Projeto Altium: [`ALLPRINT-CAPBOARD-677512.PrjPcb`](ALLPRINT-CAPBOARD-677512.PrjPcb) · Layout: [`ALLPRINT-CAPBOARD-677512.PcbDoc`](ALLPRINT-CAPBOARD-677512.PcbDoc)
 
@@ -285,14 +357,17 @@ Altium:
 2. Plota as **4 camadas de cobre** e as demais, e a furação, pelo `kicad-cli`, com a
    origem ancorada no canto inferior esquerdo. Gerber, furação e pick and place saem
    no mesmo referencial.
-3. Lê a **BOM das 11 folhas de esquema** ([`tools/fab/esquema.py`](tools/fab/esquema.py)),
+3. Desenha as **folhas de esquema** direto dos `.SchDoc`
+   ([`tools/fab/esquema_svg.py`](tools/fab/esquema_svg.py)) em SVG, PNG e um PDF A3
+   com todas — as imagens da seção [Esquema elétrico](#esquema-elétrico).
+4. Lê a **BOM das 11 folhas de esquema** ([`tools/fab/esquema.py`](tools/fab/esquema.py)),
    de onde vem o código **LCSC**, e agrupa os símbolos multiparte numa peça só.
-4. Gera a BOM de engenharia, a BOM e o pick and place da JLCPCB, a prévia dos
+5. Gera a BOM de engenharia, a BOM e o pick and place da JLCPCB, a prévia dos
    Gerbers camada a camada e o **pinout** ([`tools/fab/pinout.py`](tools/fab/pinout.py)).
-5. **Valida** e falha o build se faltar camada, se algum arquivo sair com 0 byte, se
+6. **Valida** e falha o build se faltar camada, se algum arquivo sair com 0 byte, se
    a furação divergir do `.DRR` exportado pelo Altium, se a BOM e o CPL não
    casarem, ou se o encapsulamento comprado não bater com o land pattern do PCB.
-6. Publica o Release e reescreve os blocos gerados deste README.
+7. Publica o Release e reescreve os blocos gerados deste README.
 
 Os arquivos saem **versionados** (`revA-<data>-<commit>`), e o Release carrega também
 cópias `-latest` de nome fixo — são elas que sustentam os links de download acima.
@@ -307,9 +382,12 @@ Onde mexer:
 | Código LCSC de um componente | O parâmetro `LCSC` no esquema, no Altium |
 | Legenda das fotos, o que entra no pinout | `legendas` e `pinout` em [`tools/fab/parametros.json`](tools/fab/parametros.json) |
 
-> **O esquema é a exceção.** O importador de `.SchDoc` do KiCad só existe na GUI. As
-> folhas são lidas aqui só como dado (BOM e LCSC) — o **PDF** continua saindo do
-> OutJob do Altium, à mão. Quando uma folha muda depois do PDF, o build avisa.
+> **Esquema sem Altium.** O importador de `.SchDoc` do KiCad só existe na GUI, então
+> o `esquema_svg.py` lê os registros do próprio `.SchDoc` (fios, pinos, portas, power
+> ports, símbolos de folha, a parte corrente de cada componente multiparte) e desenha
+> cada folha. Se o PDF do OutJob do Altium em `esquema_pdf`
+> ([`tools/fab/parametros.json`](tools/fab/parametros.json)) estiver em dia com as
+> folhas, o pacote leva ele; defasado, o build avisa e usa o desenhado.
 
 ## Repositórios relacionados
 

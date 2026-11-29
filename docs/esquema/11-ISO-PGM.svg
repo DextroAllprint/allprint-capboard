@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="393.7mm" height="281.9mm" viewBox="0 0 1550 1110" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1550" height="1110" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="1549" height="1109" fill="none" stroke="#000" stroke-width="1"/>
+<rect x="20" y="20" width="1510" height="1070" fill="none" stroke="#000" stroke-width="1"/>
+<text x="114.4" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">1</text>
+<text x="114.4" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">1</text>
+<line x1="208.8" y1="0" x2="208.8" y2="20" stroke="#000"/>
+<line x1="208.8" y1="1090" x2="208.8" y2="1110" stroke="#000"/>
+<text x="303.1" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">2</text>
+<text x="303.1" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">2</text>
+<line x1="397.5" y1="0" x2="397.5" y2="20" stroke="#000"/>
+<line x1="397.5" y1="1090" x2="397.5" y2="1110" stroke="#000"/>
+<text x="491.9" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">3</text>
+<text x="491.9" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">3</text>
+<line x1="586.2" y1="0" x2="586.2" y2="20" stroke="#000"/>
+<line x1="586.2" y1="1090" x2="586.2" y2="1110" stroke="#000"/>
+<text x="680.6" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">4</text>
+<text x="680.6" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">4</text>
+<line x1="775.0" y1="0" x2="775.0" y2="20" stroke="#000"/>
+<line x1="775.0" y1="1090" x2="775.0" y2="1110" stroke="#000"/>
+<text x="869.4" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">5</text>
+<text x="869.4" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">5</text>
+<line x1="963.8" y1="0" x2="963.8" y2="20" stroke="#000"/>
+<line x1="963.8" y1="1090" x2="963.8" y2="1110" stroke="#000"/>
+<text x="1058.1" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">6</text>
+<text x="1058.1" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">6</text>
+<line x1="1152.5" y1="0" x2="1152.5" y2="20" stroke="#000"/>
+<line x1="1152.5" y1="1090" x2="1152.5" y2="1110" stroke="#000"/>
+<text x="1246.9" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">7</text>
+<text x="1246.9" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">7</text>
+<line x1="1341.2" y1="0" x2="1341.2" y2="20" stroke="#000"/>
+<line x1="1341.2" y1="1090" x2="1341.2" y2="1110" stroke="#000"/>
+<text x="1435.6" y="14.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">8</text>
+<text x="1435.6" y="1104.0" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">8</text>
+<text x="10.0" y="156.8" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">A</text>
+<text x="1540.0" y="156.8" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">A</text>
+<line x1="0" y1="287.5" x2="20" y2="287.5" stroke="#000"/>
+<line x1="1530" y1="287.5" x2="1550" y2="287.5" stroke="#000"/>
+<text x="10.0" y="424.2" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">B</text>
+<text x="1540.0" y="424.2" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">B</text>
+<line x1="0" y1="555.0" x2="20" y2="555.0" stroke="#000"/>
+<line x1="1530" y1="555.0" x2="1550" y2="555.0" stroke="#000"/>
+<text x="10.0" y="691.8" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">C</text>
+<text x="1540.0" y="691.8" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">C</text>
+<line x1="0" y1="822.5" x2="20" y2="822.5" stroke="#000"/>
+<line x1="1530" y1="822.5" x2="1550" y2="822.5" stroke="#000"/>
+<text x="10.0" y="959.2" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">D</text>
+<text x="1540.0" y="959.2" font-size="8" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle">D</text>
+<rect x="730.00" y="500.00" width="40.00" height="30.00" fill="#ffffb0" stroke="#800000" stroke-width="1.00"/>
+<polyline points="1430.00,1030.00 1070.00,1030.00 1070.00,1090.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1070.00,1050.00 1320.00,1050.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1140.00,1050.00 1140.00,1070.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1430.00,1080.00 1070.00,1080.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1230.00,1050.00 1230.00,1080.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1530.00,1030.00 1430.00,1030.00 1430.00,1080.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1320.00,1030.00 1320.00,1080.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1070.00,1070.00 1320.00,1070.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="1430.00,1080.00 1530.00,1080.00" fill="none" stroke="#000000" stroke-width="0.40"/>
+<polyline points="670.00,510.00 666.00,510.00 665.00,512.00 663.00,508.00 661.00,512.00 659.00,508.00 657.00,512.00 655.00,508.00 654.00,510.00 650.00,510.00" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="925.00,410.00 930.00,410.00" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="930.00,410.00 930.00,407.50" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="930.00,410.00 930.00,412.50" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="930.00,407.50 945.00,407.50" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="945.00,412.50 930.00,412.50" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="945.00,410.00 950.00,410.00" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="945.00,410.00 945.00,412.50" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="945.00,410.00 945.00,407.50" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="930.00,405.00 935.00,405.00 940.00,415.00 945.00,415.00" fill="none" stroke="#0000ff" stroke-width="1.00"/>
+<polyline points="640.00,510.00 608.45,510.00" fill="none" stroke="#000080" stroke-width="1.00"/>
+<polyline points="700.00,510.00 680.00,510.00" fill="none" stroke="#000080" stroke-width="1.00"/>
+<polyline points="700.00,520.00 680.00,520.00 680.00,550.00" fill="none" stroke="#000080" stroke-width="1.00"/>
+<polyline points="1000.00,620.00 840.00,620.00 840.00,520.00 800.00,520.00" fill="none" stroke="#000080" stroke-width="1.00"/>
+<polyline points="1000.00,410.00 955.00,410.00" fill="none" stroke="#000080" stroke-width="1.00"/>
+<polyline points="920.00,410.00 840.00,410.00 840.00,510.00 800.00,510.00" fill="none" stroke="#000080" stroke-width="1.00"/>
+<polyline points="730.00,520.00 700.00,520.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<text x="735.00" y="522.45" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">K</text>
+<text x="727.00" y="518.50" fill="#000000" text-anchor="end" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">2</text>
+<polyline points="730.00,510.00 700.00,510.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<text x="735.00" y="512.45" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">A</text>
+<text x="727.00" y="508.50" fill="#000000" text-anchor="end" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">1</text>
+<polyline points="770.00,510.00 800.00,510.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<text x="765.00" y="512.45" fill="#000000" text-anchor="end" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">C</text>
+<text x="773.00" y="508.50" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">4</text>
+<polyline points="770.00,520.00 800.00,520.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<text x="765.00" y="522.45" fill="#000000" text-anchor="end" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">E</text>
+<text x="773.00" y="518.50" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="7.00">3</text>
+<polyline points="670.00,510.00 680.00,510.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<polyline points="650.00,510.00 640.00,510.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<polyline points="925.00,410.00 920.00,410.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<polyline points="950.00,410.00 955.00,410.00" fill="none" stroke="#000000" stroke-width="1.00"/>
+<polygon points="550.00,505.00 608.45,505.00 608.45,505.00 608.45,515.00 608.45,515.00 550.00,515.00 550.00,515.00 550.00,505.00" fill="#ffff80" stroke="#800000" stroke-width="1.00"/>
+<text x="553.00" y="513.50" fill="#800000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">ISO_PGM</text>
+<polygon points="1000.00,405.00 1068.86,405.00 1068.86,405.00 1068.86,415.00 1068.86,415.00 1000.00,415.00 1000.00,415.00 1000.00,405.00" fill="#ffff80" stroke="#800000" stroke-width="1.00"/>
+<text x="1003.00" y="413.50" fill="#800000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">ISO_PGM_C</text>
+<polygon points="1000.00,615.00 1068.46,615.00 1068.46,615.00 1068.46,625.00 1068.46,625.00 1000.00,625.00 1000.00,625.00 1000.00,615.00" fill="#ffff80" stroke="#800000" stroke-width="1.00"/>
+<text x="1003.00" y="623.50" fill="#800000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">ISO_PGM_E</text>
+<text x="730.00" y="490.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">U15</text>
+<text x="730.00" y="500.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">EL3H7(C)(TA)-G</text>
+<text x="1325.00" y="1040.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00" font-weight="bold" font-style="italic">DEXTRO LABS LTDA</text>
+<text x="1325.00" y="1050.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00" font-style="italic">São Paulo - SP - Brazil</text>
+<text x="1330.00" y="1060.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="8.00" font-style="italic" text-decoration="underline">www.dextrotecnologia.com.br</text>
+<text x="1330.00" y="1070.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="8.00" font-style="italic">contact@dextrotecnologia.com.br</text>
+<text x="1098.00" y="1046.00" fill="#800000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="15.00" font-weight="bold" font-style="italic">ALLPRINT-VS-CAPBOARD</text>
+<text x="1177.00" y="1066.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="12.00">13</text>
+<text x="1100.00" y="1080.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">05/05/2026</text>
+<text x="1075.00" y="1045.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">Title:</text>
+<text x="1075.00" y="1065.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">Size:</text>
+<text x="1145.00" y="1065.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">Number:</text>
+<text x="1075.00" y="1080.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">Date:</text>
+<text x="1075.00" y="1090.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">File:</text>
+<text x="1235.00" y="1065.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">Revision:</text>
+<text x="1235.00" y="1080.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">Sheet</text>
+<text x="1269.00" y="1080.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">of</text>
+<text x="1160.00" y="1080.00" fill="#000000" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">Time:</text>
+<text x="1100.00" y="1066.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="12.00">A3</text>
+<text x="1250.00" y="1080.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="12.00">11</text>
+<text x="1280.00" y="1080.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="12.00">11</text>
+<text x="1100.00" y="1090.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">ALLPRINT-CAPBOARD-677512-ISO-PGM.SchDoc</text>
+<text x="640.00" y="490.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">R106</text>
+<text x="640.00" y="500.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">1K</text>
+<polyline points="680.00,550.00 680.00,560.00" fill="none" stroke="#800000" stroke-width="1.00"/>
+<polyline points="670.00,560.00 690.00,560.00" fill="none" stroke="#800000" stroke-width="1.00"/>
+<polyline points="673.00,563.00 687.00,563.00" fill="none" stroke="#800000" stroke-width="1.00"/>
+<polyline points="676.00,566.00 684.00,566.00" fill="none" stroke="#800000" stroke-width="1.00"/>
+<polyline points="679.00,569.00 681.00,569.00" fill="none" stroke="#800000" stroke-width="1.00"/>
+<text x="680.00" y="581.20" fill="#800000" text-anchor="middle" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">GND</text>
+<text x="937.00" y="407.00" fill="#0000ff" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">°C</text>
+<text x="910.00" y="380.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">PTC14</text>
+<text x="910.00" y="390.00" fill="#000080" text-anchor="start" font-family="Liberation Serif, Times New Roman, Times, serif" font-size="10.00">BSMD0603-001-60V</text>
+</svg>
